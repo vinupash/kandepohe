@@ -275,11 +275,11 @@ const ProfileCard = ({
               alignItems: "center",
               borderWidth: 1,
               borderColor: Colors.primary,
-              backgroundColor: isShortlisted ? "transparent" : Colors.primary,
+              backgroundColor: isShortlisted ? Colors.primary : "transparent",
             }}
             onPress={handleShortlist}
           >
-            <StarIcon color={isShortlisted ? Colors.primary : Colors.white} />
+            <StarIcon color={isShortlisted ? Colors.white : Colors.primary} />
           </TouchableOpacity>
 
           <TouchableOpacity

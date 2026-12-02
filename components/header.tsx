@@ -85,6 +85,6 @@ const styles = StyleSheet.create({
   },
   screenTitle: {
     fontFamily: Fonts.semiBold,
-    fontSize: verticalScale(12),
+    fontSize: verticalScale(14),
   },
 });

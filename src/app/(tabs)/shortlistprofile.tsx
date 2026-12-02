@@ -18,7 +18,7 @@ import ShortlistProfileCard from "../../../components/shortlistprofilecard";
 import MembershipPopup from "../../../components/membershippopup";
 
 const ShortlistProfile = () => {
-  const [isMember, setIsMember] = useState(true);
+  const [isMember, setIsMember] = useState(false);
   const [profiles, setProfiles] = useState(mockProfiles);
   const [search, setSearch] = useState("");
   const [showMembershipPopup, setShowMembershipPopup] = useState(false);
