@@ -36,7 +36,7 @@ const MembershipPlans = () => {
         <Header
           backButton
           onPress={() => router.back()}
-          screenTitle="upgrade Membership"
+          screenTitle="Upgrade Membership"
           isLogo={false}
         />
 
