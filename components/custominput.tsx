@@ -20,8 +20,9 @@ interface CustomInputProps {
   type?: "text" | "password";
   keyboardType?: KeyboardTypeOptions;
   editable?: boolean;
-  // value: string;
-  // onChangeText: (text: string) => void;
+  errorMsg?: string;
+  value: string;
+  onChangeText: (text: string) => void;
 }
 
 const CustomInput = ({
@@ -30,8 +31,9 @@ const CustomInput = ({
   type = "text",
   keyboardType = "default",
   editable = true,
-  // value,
-  // onChangeText,
+  errorMsg,
+  value,
+  onChangeText,
 }: CustomInputProps) => {
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === "password";
@@ -52,8 +54,8 @@ const CustomInput = ({
           placeholderTextColor="#999999"
           keyboardType={keyboardType}
           editable={editable}
-          // value={value}
-          // onChangeText={onChangeText}
+          value={value}
+          onChangeText={onChangeText}
         />
         {isPassword && (
           <TouchableOpacity
@@ -68,6 +70,7 @@ const CustomInput = ({
           </TouchableOpacity>
         )}
       </View>
+      {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
     </View>
   );
 };
@@ -114,5 +117,11 @@ const styles = StyleSheet.create({
     height: "100%",
     justifyContent: "center",
     alignItems: "center",
+  },
+  errorText: {
+    color: Colors.error,
+    paddingHorizontal: scale(5),
+    fontFamily: Fonts.regular,
+    fontSize: verticalScale(10),
   },
 });

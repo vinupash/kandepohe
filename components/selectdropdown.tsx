@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
 import { scale, verticalScale } from "react-native-size-matters";
-import { Colors, Fonts } from "../constants/theme";
+import { Colors, CommonStyles, Fonts } from "../constants/theme";
 
 interface DropdownItem {
-  id: number;
+  // id: number;
   value: string;
   name: string;
 }
@@ -18,6 +18,7 @@ interface SelectDropdownProps {
   search?: boolean;
   label: string;
   editable?: boolean;
+  errorMsg?: string;
 }
 
 const SelectDropdown = ({
@@ -28,6 +29,7 @@ const SelectDropdown = ({
   search = true,
   label,
   editable = true,
+  errorMsg,
 }: SelectDropdownProps) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -58,6 +60,7 @@ const SelectDropdown = ({
           setIsFocus(false);
         }}
       />
+      {errorMsg && <Text style={CommonStyles.errorText}>{errorMsg}</Text>}
     </View>
   );
 };

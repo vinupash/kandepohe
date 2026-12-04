@@ -7,6 +7,8 @@ import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
 } from "react-native-reanimated";
+import { Provider } from "react-redux";
+import { store } from "../../redux/store";
 
 // Configure once, before rendering the app
 configureReanimatedLogger({
@@ -45,7 +47,9 @@ export default function RootLayout() {
   if (!loaded && !error) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Provider store={store}>
+        <Stack screenOptions={{ headerShown: false }} />
+      </Provider>
     </GestureHandlerRootView>
   );
 }

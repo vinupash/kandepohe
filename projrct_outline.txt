@@ -1,0 +1,33 @@
+kandepohe/
+│
+├── assets/
+├── components/
+├── constants/
+├── example/
+├── hooks/
+├── mocks/
+│
+├── redux/
+│   ├── store.ts
+│   └── slices/
+│       └── authSlice.ts
+│
+├── services/
+│   └── baseApi.ts
+│
+├── types/
+│   └── auth.types.ts
+│
+├── src/
+│   └── app/
+│       ├── (auth)/
+│       ├── (tabs)/
+│       ├── membership/
+│       ├── profileview/
+│       ├── _layout.tsx
+│       └── index.tsx
+│
+├── .env
+├── app.json
+├── package.json
+└── tsconfig.json

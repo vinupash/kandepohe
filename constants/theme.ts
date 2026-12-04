@@ -101,6 +101,7 @@ type CommonStylesType = {
   applyFilterButton: ViewStyle;
   filterButton: ViewStyle;
   applyFilterText: TextStyle;
+  errorText: TextStyle;
 };
 export const CommonStyles: CommonStylesType = {
   container: {
@@ -173,7 +174,7 @@ export const CommonStyles: CommonStylesType = {
   },
   dontHaveAccountText: {
     fontSize: verticalScale(12),
-    fontFamily: Fonts.regular,
+    fontFamily: Fonts.semiBold,
     color: Colors.text,
     textAlign: "center",
   },
@@ -470,5 +471,11 @@ export const CommonStyles: CommonStylesType = {
     justifyContent: "center",
     alignItems: "center",
     ...Shadows.small,
+  },
+  errorText: {
+    color: Colors.error,
+    paddingHorizontal: scale(5),
+    fontFamily: Fonts.regular,
+    fontSize: verticalScale(10),
   },
 };

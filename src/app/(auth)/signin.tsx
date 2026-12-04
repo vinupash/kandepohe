@@ -13,8 +13,43 @@ import { Colors, CommonStyles } from "../../../constants/theme";
 import CustomInput from "../../../components/custominput";
 import { router } from "expo-router";
 import CustomButton from "../../../components/custombutton";
+import { useRegisterMutation } from "../../../services/authApi";
 
 const SignIn = () => {
+  const [register, { isLoading }] = useRegisterMutation();
+
+  const handleRegister = async () => {
+    try {
+      const response = await register({
+        account: {
+          mobileNumber: "9654301082",
+          isMobile1WhatsApp: true,
+          mobile1OwnerRelation: "Self",
+          email: "jon.test3.mali@yahoo.com",
+          password: "Password@123",
+          profileCreatedBy: "Self",
+          termsAccepted: true,
+        },
+        profile: {
+          firstNameEn: "Jon",
+          lastNameEn: "Dave",
+          gender: "Male",
+          dateOfBirth: "1992-11-28",
+          highestEducationCategory: "Graduate",
+          employmentSector: "Government",
+          heightCm: 172,
+          religion: "Hindu",
+          subCasteId: 4,
+        },
+      }).unwrap();
+      console.log("Registration successful:", response);
+    } catch (error) {
+      console.log("error->", error);
+    } finally {
+      console.log("Registration process completed");
+    }
+  };
+
   return (
     <SafeAreaProvider>
       <SafeAreaView
@@ -79,8 +114,9 @@ const SignIn = () => {
               <CustomButton
                 styleGradient={{ borderRadius: verticalScale(30) }}
                 title="Log In"
-                onPress={() => router.replace("/(tabs)/home")}
-                loading={false}
+                // onPress={() => router.replace("/(tabs)/home")}
+                onPress={() => handleRegister()}
+                loading={isLoading}
               />
 
               <TouchableOpacity

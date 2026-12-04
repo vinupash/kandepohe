@@ -22,3 +22,5 @@ export { EraserIcon } from "./AppIcons";
 export { BellIcon } from "./AppIcons";
 export { IndianRupeeIcon } from "./AppIcons";
 export { CheckIcon } from "./AppIcons";
+export { Alert01Icon } from "./AppIcons";
+export { CircleCheckBigIcon } from "./AppIcons";

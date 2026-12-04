@@ -16,22 +16,65 @@ import { Colors, CommonStyles, Fonts } from "../../../constants/theme";
 import CustomInput from "../../../components/custominput";
 import { router } from "expo-router";
 import CustomButton from "../../../components/custombutton";
-import CustomBack from "../../../components/customback";
 import { FemaleSymbolIcon, MaleSymbolIcon } from "../../../components/icons";
 import SelectDropdown from "../../../components/selectdropdown";
 import { mockSelects } from "../../../mocks/select_data";
-import CustomTextArea from "../../../components/customtextarea";
-import ImageUpload from "../../../components/imageupload";
+import { useRegisterMutation } from "../../../services/authApi";
+import AuthNavbar from "../../../components/authnavbar";
+import AlertPopup from "../../../components/alertpopup";
 
 type Gender = "Male" | "Female";
+
+type FormErrors = {
+  mobileNumber?: string;
+  email?: string;
+  password?: string;
+  termsAccepted?: string;
+  firstNameEn?: string;
+  lastNameEn?: string;
+  gender?: string;
+  dateOfBirth?: string;
+  highestEducationCategory?: string;
+  employmentSector?: string;
+  heightCm?: string;
+  religion?: string;
+  subCasteId?: string;
+  profileCreatedBy?: string;
+};
+
 const Registration = () => {
+  const [register, { isLoading }] = useRegisterMutation();
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  // Registration details state
+  const [firstName, setFirstName] = useState<string | null>(null);
+  const [lastName, setLastName] = useState<string | null>(null);
+  const [mobileNumber, setMobileNumber] = useState<string | null>(null);
+  const [emailAddress, setEmailAddress] = useState<string | null>(null);
+  const [password, setPassword] = useState<string | null>(null);
+
+  // const [repassword, setRepassword] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
-  const [gender, setGender] = useState<Gender>("Male");
+  const [gender, setGender] = useState<Gender | null>(null);
   const [dob, setDob] = useState<Date | null>(null);
-  const [time, setTime] = useState<Date | null>(null);
   const [isDatePickerVisible, setDatePickerVisible] = useState(false);
-  const [isTimePickerVisible, setTimePickerVisible] = useState(false);
-  const [address, setAddress] = useState<string>("");
+
+  // select state
+  const [height, setHeight] = useState<string | null>(null);
+  const [education, setEducation] = useState<string | null>(null);
+  const [occupation, setOccupation] = useState<string | null>(null);
+  const [profileCreatedBy, setProfileCreatedBy] = useState<string | null>(null);
+  // const [motherToungue, setMotherToungue] = useState<string | null>("Marathi");
+  const [religion, setReligion] = useState<string | null>("Hindu");
+  const [cast, setCast] = useState<string | null>("Sutar");
+
+  // alerts state
+  const [alertType, setAlertType] = useState<
+    "duplicate" | "success" | "error" | null
+  >(null);
+
+  const [alertMessage, setAlertMessage] = useState("");
+  const [challengeId, setChallengeId] = useState<string | null>(null);
 
   // Calculate latest eligible date of birth
   const getMaximumDOB = () => {
@@ -55,14 +98,6 @@ const Registration = () => {
       year: "numeric",
     });
 
-  // Format time without seconds
-  const formatTime = (value: Date) =>
-    value.toLocaleTimeString("en-IN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    });
-
   // Update gender and validate existing DOB
   const handleGenderChange = (selectedGender: Gender) => {
     setGender(selectedGender);
@@ -83,24 +118,151 @@ const Registration = () => {
     }
   };
 
-  // select state
-  const [maritalStatus, setMaritalStatus] = useState<string | null>(null);
-  const [height, setHeight] = useState<string | null>(null);
-  const [bloodGroup, setBloodGroup] = useState<string | null>(null);
-  const [complexion, setComplexion] = useState<string | null>(null);
-  const [education, setEducation] = useState<string | null>(null);
-  const [occupation, setOccupation] = useState<string | null>(null);
-  const [motherToungue, setMotherToungue] = useState<string | null>("Marathi");
-  const [location, setLocation] = useState<string | null>(null);
-  const [religion, setReligion] = useState<string | null>("Hindu");
-  const [cast, setCast] = useState<string | null>("Sutar");
-  const [subCast, setSubCast] = useState<string | null>(null);
-  const [country, setCountry] = useState<string | null>("India");
-  const [star, setStar] = useState<string | null>(null);
-  const [moonsign, setMoonsign] = useState<string | null>(null);
-  const [gan, setGan] = useState<string | null>(null);
-  const [nadi, setNadi] = useState<string | null>(null);
-  const [manglik, setManglik] = useState<string | null>(null);
+  const formatName = (text: string) => {
+    return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+  };
+
+  const validateForm = () => {
+    const newErrors: FormErrors = {};
+
+    // Account validation
+    if (!mobileNumber?.trim()) {
+      newErrors.mobileNumber = "Mobile number is required";
+    } else if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
+      newErrors.mobileNumber = "Please enter a valid 10-digit mobile number";
+    }
+
+    if (!emailAddress?.trim()) {
+      newErrors.email = "Email address is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailAddress)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+
+    if (!password?.trim()) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 8) {
+      newErrors.password = "Password must be at least 8 characters";
+    }
+
+    if (!checked) {
+      newErrors.termsAccepted = "Please accept the Terms & Conditions";
+    }
+
+    // Profile validation
+    if (!firstName?.trim()) {
+      newErrors.firstNameEn = "First name is required";
+    }
+
+    if (!lastName?.trim()) {
+      newErrors.lastNameEn = "Last name is required";
+    }
+
+    if (!gender) {
+      newErrors.gender = "Please select gender";
+    }
+
+    if (!dob) {
+      newErrors.dateOfBirth = "Date of birth is required";
+    }
+
+    if (!education) {
+      newErrors.highestEducationCategory = "Please select highest education";
+    }
+
+    if (!occupation) {
+      newErrors.employmentSector = "Please select employment sector";
+    }
+
+    if (!height) {
+      newErrors.heightCm = "Please select height";
+    }
+
+    if (!profileCreatedBy) {
+      newErrors.profileCreatedBy = "Please select profile created by";
+    }
+
+    if (!religion) {
+      newErrors.religion = "Please select religion";
+    }
+
+    if (!cast) {
+      newErrors.subCasteId = "Please select caste";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  // API integration
+  const handleRegister = async () => {
+    const isValid = validateForm();
+    if (!isValid) return;
+    try {
+      const response = await register({
+        account: {
+          // mobileNumber: mobileNumber,
+          // isMobile1WhatsApp: true,
+          // mobile1OwnerRelation: profileCreatedBy, getting error
+          // email: emailAddress,
+          // password: "12345678",
+          // profileCreatedBy: profileCreatedBy, getting error
+          // termsAccepted: checked,
+          mobileNumber: mobileNumber,
+          isMobile1WhatsApp: true,
+          mobile1OwnerRelation: "Self", // getting error by profileCreatedBy
+          email: emailAddress,
+          password: password,
+          profileCreatedBy: "Self", // getting error by profileCreatedBy
+          termsAccepted: true,
+        },
+        profile: {
+          firstNameEn: firstName,
+          lastNameEn: lastName,
+          gender: gender,
+          dateOfBirth: dob?.toISOString().split("T")[0],
+          highestEducationCategory: education,
+          employmentSector: occupation,
+          heightCm: height,
+          religion: cast,
+          subCasteId: 4,
+        },
+      }).unwrap();
+      console.log("Registration successful:", response);
+
+      setChallengeId(response.mobileVerification.challengeId);
+      setAlertMessage(
+        "Your account has been created successfully! You can now log in using your registered email address and password.",
+      );
+      setAlertType("success");
+    } catch (error: any) {
+      console.log("error->", error);
+      console.log("Registration error:", JSON.stringify(error, null, 2));
+
+      if (error?.status === 409) {
+        setAlertMessage(
+          error?.data?.detail || "This email address is already registered.",
+        );
+        setAlertType("duplicate");
+      } else {
+        setAlertMessage(
+          error?.data?.detail || "Something went wrong. Please try again.",
+        );
+        setAlertType("error");
+      }
+    } finally {
+      console.log("Registration process completed");
+    }
+  };
+  // console.log(
+  //   firstName,
+  //   lastName,
+  //   mobileNumber,
+  //   dob?.toISOString().split("T")[0],
+  //   password,
+  //   profileCreatedBy,
+  // );
+
   return (
     <SafeAreaProvider>
       <SafeAreaView
@@ -111,6 +273,44 @@ const Registration = () => {
           style={CommonStyles.keyboardAvoidingView}
           behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
+          {alertType !== null && (
+            <AlertPopup
+              alertTitle={
+                alertType === "success"
+                  ? "Registration Successful!"
+                  : alertType === "duplicate"
+                    ? "Already Registered!"
+                    : "Registration Failed!"
+              }
+              messageAlert={alertMessage}
+              btnName={
+                alertType === "success"
+                  ? "Verify Mobile"
+                  : alertType === "duplicate"
+                    ? "Back to Login"
+                    : "OK"
+              }
+              showPopup={() => setAlertType(null)}
+              onPress={() => {
+                if (alertType === "duplicate") {
+                  setAlertType(null);
+                  router.back();
+                } else if (alertType === "success" && challengeId) {
+                  setAlertType(null);
+                  router.back();
+                } else {
+                  setAlertType(null);
+                }
+              }}
+            />
+          )}
+          <AuthNavbar
+            backButton
+            onPress={() => router.back()}
+            screenTitle="Registration"
+            isLogo={false}
+          />
+
           <ScrollView
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
@@ -120,11 +320,9 @@ const Registration = () => {
             ]}
             keyboardDismissMode="on-drag"
           >
-            <View style={CommonStyles.content}>
-              <CustomBack
-                size={verticalScale(20)}
-                onPress={() => router.push("/(auth)/signin")}
-              />
+            <View
+              style={[CommonStyles.content, { paddingTop: verticalScale(10) }]}
+            >
               <View style={CommonStyles.contentWrapper}>
                 <Text
                   style={[
@@ -160,48 +358,47 @@ const Registration = () => {
                 type="text"
                 placeholder="Enter Name (आपले नांव)"
                 keyboardType="default"
-              />
-              <CustomInput
-                title="Father's Name (वडिलांचे नांव)"
-                type="text"
-                placeholder="Father's Name (वडिलांचे नांव)"
-                keyboardType="default"
-              />
-              <CustomInput
-                title="Mother's Name (आईचे नांव)"
-                type="text"
-                placeholder="Mother's Name (आईचे नांव)"
-                keyboardType="default"
+                value={firstName ?? ""}
+                onChangeText={(text) => setFirstName(formatName(text))}
+                errorMsg={errors.firstNameEn ?? ""}
               />
               <CustomInput
                 title="Last Name (आडनांव)"
                 type="text"
                 placeholder="Last Name (आडनांव)"
                 keyboardType="default"
+                value={lastName ?? ""}
+                onChangeText={(text) => setLastName(formatName(text))}
+                errorMsg={errors.lastNameEn ?? ""}
               />
               <CustomInput
                 title="Mobile No.1 (मोबाइल नंबर १)"
                 type="text"
                 placeholder="Mobile No.1 (मोबाइल नंबर १)"
                 keyboardType="number-pad"
-              />
-              <CustomInput
-                title="Mobile No.2 (मोबाइल नंबर २)"
-                type="text"
-                placeholder="Mobile No.2 (मोबाइल नंबर २)"
-                keyboardType="number-pad"
+                value={mobileNumber ?? ""}
+                onChangeText={setMobileNumber}
+                errorMsg={errors.mobileNumber ?? ""}
               />
               <CustomInput
                 title="Email ID (ई मेल आईडी)"
                 type="text"
                 placeholder="Email ID (ई मेल आईडी)"
                 keyboardType="email-address"
+                value={emailAddress ?? ""}
+                onChangeText={(text) =>
+                  setEmailAddress(text.toLowerCase().trim())
+                }
+                errorMsg={errors.email ?? ""}
               />
               <CustomInput
-                title="Native Place (मूळ ठिकाण)"
-                type="text"
-                placeholder="Native Place (मूळ ठिकाण)"
+                title="Password"
+                type="password"
+                placeholder="Enter Password"
                 keyboardType="default"
+                value={password ?? ""}
+                onChangeText={setPassword}
+                errorMsg={errors.password ?? ""}
               />
               <View style={{ flexDirection: "column", gap: verticalScale(3) }}>
                 <Text
@@ -259,14 +456,10 @@ const Registration = () => {
                     </Pressable>
                   ))}
                 </View>
+                {errors.gender && (
+                  <Text style={CommonStyles.errorText}>{errors.gender}</Text>
+                )}
               </View>
-
-              <CustomInput
-                title="Place Of Birth (जन्म स्थान)"
-                type="text"
-                placeholder="Place Of Birth (जन्म स्थान)"
-                keyboardType="default"
-              />
 
               {/* Date */}
               <DateTimePickerModal
@@ -283,54 +476,27 @@ const Registration = () => {
                 onCancel={() => setDatePickerVisible(false)}
               />
 
-              {/* Time */}
-              <DateTimePickerModal
-                isVisible={isTimePickerVisible}
-                mode="time"
-                date={time ?? new Date()}
-                is24Hour={false}
-                onConfirm={(selectedTime) => {
-                  setTime(selectedTime);
-                  setTimePickerVisible(false);
-                }}
-                onCancel={() => setTimePickerVisible(false)}
-              />
+              <View style={{ flex: 1, gap: verticalScale(3) }}>
+                <Text style={CommonStyles.labelDOB}>Date of Birth</Text>
 
-              <View style={{ flexDirection: "row", gap: scale(12) }}>
-                <View style={{ flex: 1, gap: verticalScale(3) }}>
-                  <Text style={CommonStyles.labelDOB}>Date of Birth</Text>
-
-                  <Pressable
-                    style={CommonStyles.inputDOB}
-                    onPress={() => setDatePickerVisible(true)}
+                <Pressable
+                  style={CommonStyles.inputDOB}
+                  onPress={() => setDatePickerVisible(true)}
+                >
+                  <Text
+                    style={[
+                      CommonStyles.textDOB,
+                      !dob && CommonStyles.placeholderDOB,
+                    ]}
                   >
-                    <Text
-                      style={[
-                        CommonStyles.textDOB,
-                        !dob && CommonStyles.placeholderDOB,
-                      ]}
-                    >
-                      {dob ? formatDate(dob) : "Select date"}
-                    </Text>
-                  </Pressable>
-                </View>
-                <View style={{ flex: 1, gap: verticalScale(3) }}>
-                  <Text style={CommonStyles.labelDOB}>Time of Birth</Text>
-
-                  <Pressable
-                    style={CommonStyles.inputDOB}
-                    onPress={() => setTimePickerVisible(true)}
-                  >
-                    <Text
-                      style={[
-                        CommonStyles.textDOB,
-                        !time && CommonStyles.placeholderDOB,
-                      ]}
-                    >
-                      {time ? formatTime(time) : "Select time"}
-                    </Text>
-                  </Pressable>
-                </View>
+                    {dob ? formatDate(dob) : "Select date"}
+                  </Text>
+                </Pressable>
+                {errors.dateOfBirth && (
+                  <Text style={CommonStyles.errorText}>
+                    {errors.dateOfBirth}
+                  </Text>
+                )}
               </View>
 
               <View style={{ flexDirection: "column", gap: verticalScale(5) }}>
@@ -430,37 +596,11 @@ const Registration = () => {
               </View>
 
               <SelectDropdown
-                data={mockSelects[0].maritalStatus ?? []}
-                value={maritalStatus}
-                setValue={setMaritalStatus}
-                label="Marital Status (वैवाहिक दर्जा)"
-              />
-
-              <SelectDropdown
                 data={mockSelects[1].height ?? []}
                 value={height}
                 setValue={setHeight}
                 label="Height (उंची)"
-              />
-              <SelectDropdown
-                data={mockSelects[2].bloodGroupData ?? []}
-                value={bloodGroup}
-                setValue={setBloodGroup}
-                label="Blood Group (रक्त गट)"
-              />
-
-              <SelectDropdown
-                data={mockSelects[3].complexion ?? []}
-                value={complexion}
-                setValue={setComplexion}
-                label="Complexion (वर्ण)"
-              />
-
-              <SelectDropdown
-                data={mockSelects[17].dietOptions ?? []}
-                value={maritalStatus}
-                setValue={setMaritalStatus}
-                label="Select Diet (आहार निवडा)"
+                errorMsg={errors.heightCm ?? ""}
               />
 
               <SelectDropdown
@@ -468,13 +608,7 @@ const Registration = () => {
                 value={education}
                 setValue={setEducation}
                 label="Education (शिक्षण)"
-              />
-
-              <CustomInput
-                title="Education Details (शिक्षणाची सविस्तर माहिती)"
-                type="text"
-                placeholder="Education Details (शिक्षणाची सविस्तर माहिती)"
-                keyboardType="default"
+                errorMsg={errors.highestEducationCategory ?? ""}
               />
 
               <SelectDropdown
@@ -482,29 +616,15 @@ const Registration = () => {
                 value={occupation}
                 setValue={setOccupation}
                 label="Occupation (व्यवसाय)"
-              />
-
-              <CustomInput
-                title="Occupation Details (व्यवसायाचा तपशील)"
-                type="text"
-                placeholder="Occupation Details (व्यवसायाचा तपशील)"
-                keyboardType="default"
+                errorMsg={errors.employmentSector ?? ""}
               />
 
               <SelectDropdown
-                data={mockSelects[5].motherToungue ?? []}
-                value={motherToungue}
-                setValue={setMotherToungue}
-                search={false}
-                label="Mother Toungue (मातृभाषा)"
-              />
-
-              <SelectDropdown
-                data={mockSelects[16].maharashtraLocations ?? []}
-                value={location}
-                setValue={setLocation}
-                search={false}
-                label="Current Location"
+                data={mockSelects[18].profileCreatedByOptions ?? []}
+                value={profileCreatedBy}
+                setValue={setProfileCreatedBy}
+                label="Profile Created By (द्वारा प्रोफाइल तयार केले)"
+                errorMsg={errors.profileCreatedBy ?? ""}
               />
 
               <View style={{ flexDirection: "row", gap: scale(12) }}>
@@ -514,6 +634,7 @@ const Registration = () => {
                   setValue={setReligion}
                   search={false}
                   label="Religion (धर्म)"
+                  errorMsg={""}
                 />
 
                 <SelectDropdown
@@ -522,181 +643,52 @@ const Registration = () => {
                   setValue={setCast}
                   label="Caste (जात)"
                   search={false}
+                  errorMsg={errors.subCasteId ?? ""}
                 />
               </View>
 
-              <SelectDropdown
-                data={mockSelects[10].countryList ?? []}
-                value={country}
-                setValue={setCountry}
-                label="Country Living (कोणत्या देशात)"
-                search={false}
-              />
-
-              <CustomTextArea
-                title="Address"
-                placeholder="Enter your full address"
-                value={address}
-                setValue={setAddress}
-                editable={true}
-              />
-
-              <CustomInput
-                title="Aadhar Number (आधार क्रमांक)"
-                type="text"
-                placeholder="Aadhar Number (आधार क्रमांक)"
-                keyboardType="numeric"
-              />
-
-              <View style={{ flexDirection: "column", gap: verticalScale(5) }}>
-                <Text style={[CommonStyles.labelDOB, { marginLeft: 0 }]}>
-                  महत्त्वाची सूचना – आधार पडताळणी आणि गोपनीयता
-                </Text>
-                <Text
-                  style={{
-                    fontSize: verticalScale(10),
-                    lineHeight: verticalScale(16),
-                    fontFamily: "Poppins-Regular",
-                    color: "#1A1A1A",
-                  }}
+              <View style={{ flexDirection: "column", gap: verticalScale(3) }}>
+                <TouchableOpacity
+                  style={CommonStyles.checkBoxContainer}
+                  activeOpacity={0.8}
+                  onPress={() => setChecked(!checked)}
                 >
-                  ऋणानुबंधवरील विवाह प्रोफाइल्सची सत्यता राखण्यासाठी, आपल्या
-                  संमतीने ओळख पडताळणीकरिता आधारशी संबंधित माहिती मागितली जाऊ
-                  शकते. आपल्या आधार माहितीचा इतर कोणत्याही असंबंधित कारणासाठी
-                  वापर केला जाणार नाही किंवा तिचा गैरवापर केला जाणार नाही.
-                  आपल्या वैयक्तिक माहितीचे संरक्षण करणे आणि लागू कायदे व
-                  गोपनीयता धोरणानुसार तिचा वापर करणे हे आमचे उद्दिष्ट आहे.
-                </Text>
-                <Text
-                  style={{
-                    fontSize: verticalScale(10),
-                    lineHeight: verticalScale(16),
-                    fontFamily: "Poppins-SemiBold",
-                    color: "#1A1A1A",
-                  }}
-                >
-                  आपली गोपनीयता आणि विश्वास आमच्यासाठी महत्त्वाचा आहे.
-                </Text>
-              </View>
-
-              <View style={CommonStyles.separator} />
-
-              <View
-                style={{
-                  flexDirection: "column",
-                  gap: verticalScale(20),
-                }}
-              >
-                <Text
-                  style={[
-                    CommonStyles.contentWrapperSubTitle,
-                    { fontFamily: Fonts.semiBold },
-                  ]}
-                >
-                  Upload Images (प्रतिमा अपलोड करा)
-                </Text>
-                <View style={{ flexDirection: "row", gap: scale(10) }}>
-                  <ImageUpload />
-                  <ImageUpload />
-                  <ImageUpload />
-                </View>
-              </View>
-
-              <View style={CommonStyles.separator} />
-
-              <Text
-                style={[
-                  CommonStyles.contentWrapperSubTitle,
-                  { fontFamily: Fonts.semiBold },
-                ]}
-              >
-                Socio Religious Attributes (सामाजिक धर्मयुक्त)
-              </Text>
-
-              <CustomInput
-                title="Gothra (गोत्र)"
-                type="text"
-                placeholder="Gothra (गोत्र)"
-                keyboardType="default"
-              />
-              <SelectDropdown
-                data={mockSelects[11].star ?? []}
-                value={star}
-                setValue={setStar}
-                label="Star (नक्षत्र)"
-              />
-              <SelectDropdown
-                data={mockSelects[12].moonsign ?? []}
-                value={moonsign}
-                setValue={setMoonsign}
-                label="Moonsign (चंद्रराशी)"
-              />
-              <View style={{ flexDirection: "row", gap: scale(12) }}>
-                <CustomInput
-                  title="Yoni (योनी)"
-                  type="text"
-                  placeholder="Yoni (योनी)"
-                  keyboardType="default"
-                />
-
-                <CustomInput
-                  title="Devak (देवक)"
-                  type="text"
-                  placeholder="Devak (देवक)"
-                  keyboardType="default"
-                />
-              </View>
-
-              <SelectDropdown
-                data={mockSelects[13].gan ?? []}
-                value={gan}
-                setValue={setGan}
-                label="Gan (गण)"
-              />
-
-              <SelectDropdown
-                data={mockSelects[14].nadi ?? []}
-                value={nadi}
-                setValue={setNadi}
-                label="Nadi (नाडी)"
-              />
-              <SelectDropdown
-                data={mockSelects[15].manglik ?? []}
-                value={manglik}
-                setValue={setManglik}
-                label="Are You Manglik? (आपण मांगलिक आहात?)"
-              />
-
-              <TouchableOpacity
-                style={CommonStyles.checkBoxContainer}
-                activeOpacity={0.8}
-                onPress={() => setChecked(!checked)}
-              >
-                <View
-                  style={[
-                    CommonStyles.checkbox,
-                    checked && CommonStyles.checked,
-                  ]}
-                >
-                  {checked && <Text style={CommonStyles.checkmark}>✓</Text>}
-                </View>
-
-                <Text style={CommonStyles.labelDOB}>
-                  I agree to the{" "}
-                  <Text
-                    style={CommonStyles.termsLink}
-                    onPress={() => router.push("/termscondition")}
+                  <View
+                    style={[
+                      CommonStyles.checkbox,
+                      checked && CommonStyles.checked,
+                    ]}
                   >
-                    Terms & Conditions
+                    {checked && <Text style={CommonStyles.checkmark}>✓</Text>}
+                  </View>
+
+                  <Text style={CommonStyles.labelDOB}>
+                    I agree to the{" "}
+                    <Text
+                      style={CommonStyles.termsLink}
+                      onPress={() => router.push("/termscondition")}
+                    >
+                      Terms & Conditions
+                    </Text>
                   </Text>
-                </Text>
-              </TouchableOpacity>
+                </TouchableOpacity>
+                {errors.termsAccepted && (
+                  <Text
+                    style={[
+                      CommonStyles.errorText,
+                      { paddingHorizontal: 0, marginTop: verticalScale(3) },
+                    ]}
+                  >
+                    {errors.termsAccepted}
+                  </Text>
+                )}
+              </View>
 
               <CustomButton
                 styleGradient={{ borderRadius: verticalScale(30) }}
                 title="Continue"
-                onPress={() => router.replace("/signin")}
-                loading={false}
+                onPress={() => handleRegister()}
+                loading={isLoading}
               />
             </View>
           </ScrollView>
