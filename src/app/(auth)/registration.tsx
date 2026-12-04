@@ -212,7 +212,7 @@ const Registration = () => {
           isMobile1WhatsApp: true,
           mobile1OwnerRelation: "Self", // getting error by profileCreatedBy
           email: emailAddress,
-          password: password,
+          password: password, // Share password format
           profileCreatedBy: "Self", // getting error by profileCreatedBy
           termsAccepted: true,
         },
