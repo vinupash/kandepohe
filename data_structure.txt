@@ -1,0 +1,201 @@
+{
+  "account": {
+    "mobileCountryCode": "+91",
+    "mobileNumber": "9543210876",
+    "isMobile1WhatsApp": true,
+    "mobile1OwnerRelation": "Self",
+    "mobile2CountryCode": "+91",
+    "mobile2Number": "7654321098",
+    "mobile2OwnerRelation": "Friend",
+    "email": "jon.sonar@gmail.com",
+    "emailOwnerRelation": "Self",
+    "username": "jon.sonar.dave",
+    "password": "Password@123",
+    "profileCreatedBy": "Self",
+    "termsAccepted": true,
+    "preferredLanguage": "en"
+  },
+  "profile": {
+    "firstNameEn": "Jon",
+    "middleNameEn": "Christopher",
+    "lastNameEn": "Dave",
+    "fullNameMr": "जॉन क्रिस्टोफर डेव",
+    "gender": "Male",
+    "dateOfBirth": "1991-05-10",
+    "maritalStatus": "NeverMarried",
+    "hasChildren": false,
+    "motherTongue": "Marathi",
+    "religion": "Hindu",
+    "subCasteId": 8,
+    "heightCm": 180,
+    "weightKg": 78,
+    "complexion": "Fair",
+    "bodyType": "Athletic",
+    "bloodGroup": "AB+",
+    "physicalStatus": "Normal",
+    "diet": "Vegetarian",
+    "smokingHabit": "No",
+    "drinkingHabit": "No",
+    "highestEducationCategory": "PostGraduate",
+    "educationDegree": "M.Tech",
+    "collegeOrUniversity": "NIT Warangal",
+    "employmentSector": "Private",
+    "workingField": "Information Technology",
+    "designation": "Software Architect",
+    "companyOrBusinessName": "Infosys Limited",
+    "totalExperienceYears": 9,
+    "annualIncomeAmount": 2000000,
+    "workCountry": "India",
+    "workState": "Maharashtra",
+    "workDistrict": "Pune",
+    "workCity": "Pune",
+    "nativeState": "Maharashtra",
+    "nativeDistrict": "Aurangabad",
+    "nativeTaluka": "Aurangabad",
+    "nativeVillageOrTown": "Aurangabad City",
+    "residentialAddress": "Sunnyvale Apartments, Hinjewadi, Pune 411057",
+    "aboutMeEn": "Tech professional, well-settled. Values ethics and spirituality. Looking for life partner who understands technology."
+  },
+  "family": {
+    "fatherName": "Christopher Dave",
+    "isFatherAlive": true,
+    "fatherOccupation": "Businessman",
+    "motherName": "Jennifer Dave",
+    "isMotherAlive": true,
+    "motherOccupation": "Businesswoman",
+    "totalBrothers": 1,
+    "marriedBrothers": 1,
+    "totalSisters": 1,
+    "marriedSisters": 0,
+    "familyType": "Nuclear",
+    "familyValues": "Progressive",
+    "familyStatus": "UpperMiddleClass",
+    "ownsAgriculturalLand": true,
+    "agriculturalLandAcres": 9,
+    "parentContactNumber": "9543210876"
+  },
+  "siblings": [
+    {
+      "relationType": "Brother",
+      "isMarried": true,
+      "occupation": "Chartered Accountant",
+      "currentCity": "Mumbai",
+      "spouseSurname": "Singh"
+    },
+    {
+      "relationType": "Sister",
+      "isMarried": false,
+      "occupation": "Software Engineer",
+      "currentCity": "Bangalore",
+      "spouseSurname": null
+    }
+  ],
+  "habits": {
+    "dietType": "Vegetarian",
+    "smokingHabit": "No",
+    "drinkingHabit": "No",
+    "tobaccoOrPanHabit": "No",
+    "fitnessLevel": "Very Active",
+    "languagesKnown": ["Marathi", "Hindi", "English", "Kannada"],
+    "hobbiesAndInterests": ["Hiking", "Photography", "Yoga", "Spirituality"],
+    "willingToRelocate": "Yes",
+    "postMarriageWorkStance": "PartnerCanContinue",
+    "livingWithParentsStance": "OpenToDiscussion"
+  },
+  "horoscope": {
+    "rashi": "Chakra",
+    "nakshatra": "Rohini",
+    "manglikStatus": "No",
+    "timeOfBirth": "07:30",
+    "placeOfBirthCity": "Mumbai",
+    "placeOfBirthDistrict": "Mumbai",
+    "believeInHoroscope": true,
+    "horoscopeMatchRequired": "Preferred",
+    "hasKundaliDocument": true
+  },
+  "partnerPreferences": {
+    "minAgeYears": 21,
+    "maxAgeYears": 28,
+    "minHeightCm": 154,
+    "maxHeightCm": 170,
+    "allowedMaritalStatuses": ["NeverMarried"],
+    "acceptCrossCasteMatches": true,
+    "preferredCasteIds": [8],
+    "minAnnualIncomeAmount": 600000,
+    "preferredEducation": ["Graduate", "PostGraduate"],
+    "preferredSectors": ["Private", "Government", "Business"],
+    "preferredWorkCities": ["Pune", "Mumbai", "Bangalore"],
+    "preferredNativeDistricts": ["Aurangabad", "Pune", "Nashik"],
+
+    "preferredDiet": ["Vegetarian"],
+    "manglikPreference": "No",
+    "avoidSameGotra": true,
+    "avoidSameDevak": true,
+    "avoidSameNadi": false,
+    "smokingPreference": "No",
+    "drinkingPreference": "No",
+    "acceptDivorcedProfiles": false,
+    "acceptWidowedProfiles": false,
+    "acceptProfilesWithChildren": false,
+    "workingSpousePreference": "Preferred"
+  }
+}
+
+
+// User sign in
+{
+  "identifier": "test@gmail.com",
+  "method": "Password",
+  "password": "cool@123",
+  "challengeId": null,
+  "otp": null,
+  "deviceName": "My Laptop"
+}
+
+// User sign up
+{
+  "account": {
+    "mobileNumber": "9654321087",
+    "isMobile1WhatsApp": true,
+    "mobile1OwnerRelation": "Self",
+    "email": "jon.dave.mali@yahoo.com",
+    "password": "Password@123",
+    "profileCreatedBy": "Self",
+    "termsAccepted": true
+  },
+  "profile": {
+    "firstNameEn": "Jon",
+    "lastNameEn": "Dave",
+    "gender": "Male",
+    "dateOfBirth": "1992-11-28",
+    "highestEducationCategory": "Graduate",
+    "employmentSector": "Government",
+    "heightCm": 172,
+    "religion": "Hindu",
+    "subCasteId": 4
+  }
+}
+
+
+{
+  "account": {
+    "mobileNumber": "9654321082",
+    "isMobile1WhatsApp": true,
+    "mobile1OwnerRelation": "Self",
+    "email": "jon.test.mali@yahoo.com",
+    "password": "Password@123",
+    "profileCreatedBy": "Self",
+    "termsAccepted": true
+  },
+  "profile": {
+    "firstNameEn": "Jon",
+    "lastNameEn": "Dave",
+    "gender": "Male",
+    "dateOfBirth": "1992-11-28",
+    "highestEducationCategory": "Graduate",
+    "employmentSector": "Government",
+    "heightCm": 172,
+    "religion": "Hindu",
+    "subCasteId": 4
+  }
+}
