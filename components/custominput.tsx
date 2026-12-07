@@ -23,7 +23,7 @@ interface CustomInputProps {
   errorMsg?: string;
   value: string;
   onChangeText: (text: string) => void;
-  maxLength?: number | null;
+  maxLength?: number;
 }
 
 const CustomInput = ({
