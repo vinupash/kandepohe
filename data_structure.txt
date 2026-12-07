@@ -199,3 +199,75 @@
     "subCasteId": 4
   }
 }
+
+
+// device details
+Platform {
+    "OS": "android",
+    "Version": 35,
+    "__constants": {
+        "Brand": "google",
+        "Fingerprint": "google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.005/12228598:user/release-keys",
+        "Manufacturer": "Google",
+        "Model": "sdk_gphone64_arm64",
+        "Release": "15",
+        "Serial": "unknown",
+        "Version": 35,
+        "isTesting": false,
+        "reactNativeVersion": {
+            "major": 0,
+            "minor": 88,
+            "patch": 1,
+            "prerelease": null
+        },
+        "uiMode": "normal"
+    },
+    "constants": {
+        "Brand": "google",
+        "Fingerprint": "google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.005/12228598:user/release-keys",
+        "Manufacturer": "Google",
+        "Model": "sdk_gphone64_arm64",
+        "Release": "15",
+        "Serial": "unknown",
+        "Version": 35,
+        "isTesting": false,
+        "reactNativeVersion": {
+            "major": 0,
+            "minor": 88,
+            "patch": 1,
+            "prerelease": null
+        },
+        "uiMode": "normal"
+    },
+    "isDisableAnimations": false,
+    "isTV": false,
+    "isTesting": false,
+    "isVision": false,
+    "select": [Function select
+    ]
+}
+
+// Login
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNTBiNDMzZS1mMzZiLTE0MTAtODExMC0wMGVmMzY2OTQxZTIiLCJqdGkiOiJjYWE4MjU5MTY3NmI0M2ExYTc2OWM4ZTM5Nzg0NzU4NyIsInRva2VuX3VzZSI6Im1lbWJlciIsIm1lbWJlcl9jb2RlIjoiS1AxMDAwMTMiLCJzc3RhbXAiOiI0OEE4RTU0Qy0xNzE4LTQwNzYtOTkzQy01QTUxOUQyNDNDNTEiLCJ0aWQiOiJlYzUzYzNkYS03OWUxLWYxMTEtYjE5ZC1iMjk5NTgzNTVlYzEiLCJuYmYiOjE3OTY2NTQ0ODksImV4cCI6MTc5NjY1NjI4OSwiaXNzIjoiaHR0cHM6Ly9rYW5kZXBvaGUuaW4iLCJhdWQiOiJodHRwczovL2thbmRlcG9oZS5pbiJ9.U46jekVL2CD6J6cksXDmyGDtml1bK2D0dT0I5_-UKGo",
+  "accessTokenExpiresAtUtc": "2026-12-07T15:11:29.700068Z",
+  "refreshToken": "I1wwv_FMLboFF2-NpQR3MN7HWZN9ebPo1gg54ymKam8TbFUDqAli_89vixJMsNDEcsuZBSB4gPSOs3dTWr7Brw",
+  "refreshTokenExpiresAtUtc": "2027-01-06T14:41:29.657476Z",
+  "account": {
+    "userId": "250b433e-f36b-1410-8110-00ef366941e2",
+    "memberCode": "KP100013",
+    "accountStatus": "PendingAadhaarKyc",
+    "isMobileVerified": false,
+    "isAadhaarVerified": false,
+    "isClaimedByUser": true,
+    "activePlanCode": "NONE",
+    "allowCrossCasteSearch": false,
+    "profileId": "290b433e-f36b-1410-8110-00ef366941e2",
+    "profileApprovalStatus": "PendingAdminApproval",
+    "nextSteps": [
+      "VerifyMobile",
+      "CompleteAadhaarKyc",
+      "AwaitAdminApproval"
+    ]
+  }
+}

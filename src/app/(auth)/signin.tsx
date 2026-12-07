@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   View,
   Text,
@@ -8,47 +9,106 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { verticalScale } from "react-native-size-matters";
+import * as Device from "expo-device";
 
 import { Colors, CommonStyles } from "../../../constants/theme";
 import CustomInput from "../../../components/custominput";
 import { router } from "expo-router";
 import CustomButton from "../../../components/custombutton";
-import { useRegisterMutation } from "../../../services/authApi";
+import { useLoginMutation } from "../../../services/authApi";
+import AlertPopup from "../../../components/alertpopup";
+
+type FormErrors = {
+  // mobileNumber?: string;
+  email?: string;
+  password?: string;
+};
 
 const SignIn = () => {
-  const [register, { isLoading }] = useRegisterMutation();
+  const [login, { isLoading }] = useLoginMutation();
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleRegister = async () => {
+  // Login details state
+  const [emailAddress, setEmailAddress] = useState<string | null>(null);
+  const [password, setPassword] = useState<string | null>(null);
+
+  // alerts state
+  const [alertType, setAlertType] = useState<
+    "duplicate" | "success" | "error" | null
+  >(null);
+
+  const [alertMessage, setAlertMessage] = useState("");
+
+  // console.log("Device Name:", Device.deviceName);
+  // console.log("Device Model:", Device.modelName);
+  // console.log("Brand:", Device.brand);
+  // console.log("Manufacturer:", Device.manufacturer);
+  // console.log("OS:", Device.osName);
+  // console.log("OS Version:", Device.osVersion);
+
+  const validateForm = () => {
+    const newErrors: FormErrors = {};
+
+    if (!emailAddress?.trim()) {
+      newErrors.email = "Email address is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailAddress)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+
+    if (!password?.trim()) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 8) {
+      newErrors.password = "Password must be at least 8 characters";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleLogin = async () => {
+    const isValid = validateForm();
+    if (!isValid) return;
+
     try {
-      const response = await register({
-        account: {
-          mobileNumber: "9654301082",
-          isMobile1WhatsApp: true,
-          mobile1OwnerRelation: "Self",
-          email: "jon.test3.mali@yahoo.com",
-          password: "Password@123",
-          profileCreatedBy: "Self",
-          termsAccepted: true,
-        },
-        profile: {
-          firstNameEn: "Jon",
-          lastNameEn: "Dave",
-          gender: "Male",
-          dateOfBirth: "1992-11-28",
-          highestEducationCategory: "Graduate",
-          employmentSector: "Government",
-          heightCm: 172,
-          religion: "Hindu",
-          subCasteId: 4,
-        },
+      const response = await login({
+        identifier: emailAddress,
+        method: "Password",
+        password: password,
+        challengeId: null,
+        otp: null,
+        deviceName: Device.deviceName,
       }).unwrap();
       console.log("Registration successful:", response);
-    } catch (error) {
+      setAlertMessage(
+        `Welcome! You have successfully logged in.\nMember ID: ${response.account.memberCode}`,
+      );
+
+      setAlertType("success");
+    } catch (error: any) {
       console.log("error->", error);
+      console.log("Login error:", JSON.stringify(error?.data, null, 2));
+
+      if (error?.status === 401) {
+        setAlertMessage(
+          error?.data?.detail || "Invalid email or password. Please try again.",
+        );
+        setAlertType("error");
+      } else if (error?.status === 409) {
+        setAlertMessage(error?.data?.detail || "Your account already exists.");
+        setAlertType("duplicate");
+      } else {
+        setAlertMessage(
+          error?.data?.detail || "Something went wrong. Please try again.",
+        );
+        setAlertType("error");
+      }
     } finally {
-      console.log("Registration process completed");
+      console.log("Login process completed");
     }
   };
+
+  console.log(emailAddress, password);
 
   return (
     <SafeAreaProvider>
@@ -60,6 +120,44 @@ const SignIn = () => {
           style={CommonStyles.keyboardAvoidingView}
           behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
+          {alertType !== null && (
+            <AlertPopup
+              alertTitle={
+                alertType === "success"
+                  ? "Registration Successful!"
+                  : alertType === "duplicate"
+                    ? "Already Registered!"
+                    : "Registration Failed!"
+              }
+              messageAlert={alertMessage}
+              btnName={
+                alertType === "success"
+                  ? "Home"
+                  : alertType === "duplicate"
+                    ? "Back to Login"
+                    : "OK"
+              }
+              showPopup={() => setAlertType(null)}
+              onPress={() => {
+                setAlertType(null);
+
+                if (alertType === "duplicate") {
+                  router.replace("/(tabs)/home");
+                } else if (alertType === "success") {
+                  router.replace("/(tabs)/home");
+                }
+                // if (alertType === "duplicate") {
+                //   setAlertType(null);
+                //   router.back();
+                // } else if (alertType === "success" && challengeId) {
+                //   setAlertType(null);
+                //   router.back();
+                // } else {
+                //   setAlertType(null);
+                // }
+              }}
+            />
+          )}
           <ScrollView
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
@@ -98,24 +196,31 @@ const SignIn = () => {
                 </Text>
               </View>
               <CustomInput
-                title="Email Address"
+                title="Email ID (ई मेल आईडी)"
                 type="text"
-                placeholder="Enter Email Address"
+                placeholder="Email ID (ई मेल आईडी)"
                 keyboardType="email-address"
-                // editable="false"
+                value={emailAddress ?? ""}
+                onChangeText={(text) =>
+                  setEmailAddress(text.toLowerCase().trim())
+                }
+                errorMsg={errors.email ?? ""}
               />
               <CustomInput
                 title="Password"
                 type="password"
                 placeholder="Enter Password"
                 keyboardType="default"
+                value={password ?? ""}
+                onChangeText={setPassword}
+                errorMsg={errors.password ?? ""}
               />
 
               <CustomButton
                 styleGradient={{ borderRadius: verticalScale(30) }}
                 title="Log In"
                 // onPress={() => router.replace("/(tabs)/home")}
-                onPress={() => handleRegister()}
+                onPress={() => handleLogin()}
                 loading={isLoading}
               />
 

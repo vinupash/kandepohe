@@ -254,14 +254,14 @@ const Registration = () => {
       console.log("Registration process completed");
     }
   };
-  // console.log(
-  //   firstName,
-  //   lastName,
-  //   mobileNumber,
-  //   dob?.toISOString().split("T")[0],
-  //   password,
-  //   profileCreatedBy,
-  // );
+  console.log(
+    firstName,
+    lastName,
+    mobileNumber,
+    dob?.toISOString().split("T")[0],
+    password,
+    profileCreatedBy,
+  );
 
   return (
     <SafeAreaProvider>
@@ -285,7 +285,7 @@ const Registration = () => {
               messageAlert={alertMessage}
               btnName={
                 alertType === "success"
-                  ? "Verify Mobile"
+                  ? "Back to Login"
                   : alertType === "duplicate"
                     ? "Back to Login"
                     : "OK"
@@ -379,6 +379,7 @@ const Registration = () => {
                 value={mobileNumber ?? ""}
                 onChangeText={setMobileNumber}
                 errorMsg={errors.mobileNumber ?? ""}
+                maxLength={10}
               />
               <CustomInput
                 title="Email ID (ई मेल आईडी)"

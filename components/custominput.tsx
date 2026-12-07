@@ -23,6 +23,7 @@ interface CustomInputProps {
   errorMsg?: string;
   value: string;
   onChangeText: (text: string) => void;
+  maxLength?: number | null;
 }
 
 const CustomInput = ({
@@ -34,6 +35,7 @@ const CustomInput = ({
   errorMsg,
   value,
   onChangeText,
+  maxLength,
 }: CustomInputProps) => {
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === "password";
@@ -56,6 +58,7 @@ const CustomInput = ({
           editable={editable}
           value={value}
           onChangeText={onChangeText}
+          maxLength={maxLength}
         />
         {isPassword && (
           <TouchableOpacity

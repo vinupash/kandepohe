@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  Platform,
 } from "react-native";
 
 import { Image, type ImageSource } from "expo-image";
@@ -128,7 +129,8 @@ const ViewProfileSlider = ({
             source={item}
             contentFit="cover"
             transition={300}
-            blurRadius={isMember ? 0 : 25}
+            // blurRadius={isMember ? 0 : 25}
+            blurRadius={isMember ? 0 : Platform.OS === "ios" ? 30 : 10}
             style={{ width, height }}
           />
         )}

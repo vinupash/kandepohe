@@ -7,6 +7,7 @@ import {
   Image,
   GestureResponderEvent,
   ImageSourcePropType,
+  Platform,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { scale, verticalScale } from "react-native-size-matters";
@@ -44,7 +45,8 @@ const ShortlistProfileCard = ({
       <Image
         source={image}
         style={styles.uploadedImage}
-        blurRadius={isMember ? 0 : 25}
+        // blurRadius={isMember ? 0 : 25}
+        blurRadius={isMember ? 0 : Platform.OS === "ios" ? 30 : 10}
       />
 
       <TouchableOpacity

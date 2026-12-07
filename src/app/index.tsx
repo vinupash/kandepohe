@@ -1,4 +1,4 @@
-import { View, StyleSheet, Text } from "react-native";
+import { View, StyleSheet, Text, Platform } from "react-native";
 import { Image } from "expo-image";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { verticalScale } from "react-native-size-matters";
@@ -18,6 +18,7 @@ export default function Index() {
             source={images.Welcome}
             contentFit="cover"
             style={StyleSheet.absoluteFill}
+            blurRadius={Platform.OS === "ios" ? 30 : 10}
           />
 
           <LinearGradient

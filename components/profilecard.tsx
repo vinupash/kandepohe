@@ -9,6 +9,7 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   useWindowDimensions,
+  Platform,
 } from "react-native";
 
 import { LinearGradient } from "expo-linear-gradient";
@@ -174,7 +175,8 @@ const ProfileCard = ({
               source={item}
               contentFit="cover"
               transition={300}
-              blurRadius={isMember ? 0 : 25}
+              // blurRadius={isMember ? 0 : 25}
+              blurRadius={isMember ? 0 : Platform.OS === "ios" ? 30 : 10}
               style={styles.profileImage}
             />
           </TouchableOpacity>
